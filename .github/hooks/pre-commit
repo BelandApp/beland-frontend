@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Permite saltar el chequeo de forma explícita cuando el cambio de test es intencional
+if [ "${ALLOW_TEST_EDITS:-0}" = "1" ]; then
+  exit 0
+fi
+
+CHANGED_TESTS=()
+while IFS= read -r -d '' path; do
+  if [[ "$path" =~ (^|/)(tests?|__tests__)/|\.((test)|(spec))\.(ts|tsx|js|jsx|py)$ ]]; then
+    CHANGED_TESTS+=("$path")
+  fi
+done < <(git diff --cached --no-renames --diff-filter=MDT --name-only -z)
+
+if [ "${#CHANGED_TESTS[@]}" -gt 0 ]; then
+  echo "AVISO: Se detectaron cambios en archivos de test existentes:"
+  printf '%s\n' "${CHANGED_TESTS[@]}"
+  echo ""
+  echo "Revisa el diff con 'git diff --cached' para verificar que no se oculte un bug."
+  echo "Si el cambio en los tests es válido, ejecuta con: ALLOW_TEST_EDITS=1 git commit ..."
+  exit 1
+fi

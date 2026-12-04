@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "preCompact": [
+      {
+        "command": ".cursor/hooks/company-rules-reminder.sh",
+        "timeout": 5,
+        "failClosed": false
+      }
+    ]
+  }
+}
