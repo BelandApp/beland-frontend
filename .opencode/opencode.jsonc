@@ -4,7 +4,7 @@
       "servers": {
         "company-rules": {
           "type": "remote",
-          "url": "http://127.0.0.1:3000/mcp",
+          "url": "https://51-21-30-221.nip.io/mcp",
           "oauth": false,
           "headers": {
             "Authorization": "Bearer {env:COMPANY_RULES_MCP_TOKEN}"

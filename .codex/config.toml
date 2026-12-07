@@ -1,9 +1,12 @@
 [mcp_servers.company-rules]
-url = "http://127.0.0.1:3000/mcp"
+url = "https://51-21-30-221.nip.io/mcp"
 bearer_token_env_var = "COMPANY_RULES_MCP_TOKEN"
 
 [mcp_servers.company-rules.tools.search_rules]
 approval_mode = "approve"
 
 [mcp_servers.company-rules.tools.get_rule]
+approval_mode = "approve"
+
+[mcp_servers.company-rules.tools.list_rules]
 approval_mode = "approve"
